@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: exampro-web
+    env: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DB_HOST
+        value: shortline.proxy.rlwy.net
+      - key: DB_PORT
+        value: 24668
+      - key: DB_NAME
+        value: railway
+      - key: DB_USER
+        value: root
+      - key: DB_PASSWORD
+        value: ExbCpqwpvbFWCxvBRqWwTAkFTExJrjbD
+      - key: SITE_NAME
+        value: exampro.onrender.com
+      - key: ADMIN_PASSWORD
+        value: Admin@1234
+    disk:
+      name: frappe-sites
+      mountPath: /home/frappe/frappe-bench/sites
+      sizeGB: 5
+
+  - type: worker
+    name: exampro-worker
+    env: docker
+    dockerfilePath: ./Dockerfile
+    startCommand: bench worker --queue short,long,default
+    envVars:
+      - key: DB_HOST
+        value: shortline.proxy.rlwy.net
+      - key: DB_PORT
+        value: 24668
+      - key: DB_NAME
+        value: railway
+      - key: DB_USER
+        value: root
+      - key: DB_PASSWORD
+        value: ExbCpqwpvbFWCxvBRqWwTAkFTExJrjbD
